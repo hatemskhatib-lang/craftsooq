@@ -1,0 +1,103 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-arabic: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-clay: var(--clay);
+  --color-clay-foreground: var(--clay-foreground);
+  --color-sand: var(--sand);
+  --color-olive: var(--olive);
+  --color-gold: var(--gold);
+  --color-night: var(--night);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Heritage Modernist palette */
+  --sand: oklch(0.97 0.012 70);          /* #F7F3F0 warm sand */
+  --clay: oklch(0.46 0.12 50);           /* #8B4513 deep clay */
+  --clay-foreground: oklch(0.98 0.01 70);
+  --olive: oklch(0.42 0.05 145);         /* #3D5A45 olive green */
+  --gold: oklch(0.74 0.13 80);           /* #C5A059 warm gold */
+  --night: oklch(0.18 0.02 50);
+
+  --background: var(--sand);
+  --foreground: oklch(0.18 0.02 50);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--clay);
+  --primary-foreground: var(--clay-foreground);
+  --secondary: oklch(0.93 0.012 70);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.93 0.012 70);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --accent: var(--gold);
+  --accent-foreground: var(--night);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.015 70);
+  --input: oklch(0.88 0.015 70);
+  --ring: var(--clay);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 50);
+  --foreground: var(--sand);
+  --card: oklch(0.22 0.02 50);
+  --card-foreground: var(--sand);
+  --popover: oklch(0.22 0.02 50);
+  --popover-foreground: var(--sand);
+  --primary: var(--gold);
+  --primary-foreground: var(--night);
+  --secondary: oklch(0.26 0.02 50);
+  --secondary-foreground: var(--sand);
+  --muted: oklch(0.26 0.02 50);
+  --muted-foreground: oklch(0.7 0.02 60);
+  --accent: var(--clay);
+  --accent-foreground: var(--sand);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--gold);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { direction: rtl; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-arabic);
+    font-feature-settings: "ss01", "kern";
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; }
+}
